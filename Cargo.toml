@@ -1,0 +1,19 @@
+[package]
+name = "dsa"
+version = "0.1.0"
+edition = "2024"
+description = "Personal Rust ADS practice library"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/kaiomurz/dsa"
+keywords = ["algorithms", "data-structures", "rust", "practice"]
+categories = ["algorithms", "data-structures"]
+
+[dependencies]
+
+[dev-dependencies]
+criterion = "0.5"
+proptest = "1.4"
+proptest-derive = "0.4"
+rayon = "1.10"
+
+
