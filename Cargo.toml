@@ -9,6 +9,11 @@ keywords = ["algorithms", "data-structures", "rust", "practice"]
 categories = ["algorithms", "data-structures"]
 
 [dependencies]
+bincode = { version = "2.0.1", features = ["serde"] }
+bitvec = "1.0.1"
+serde = "1.0.228"
+simplehash = "0.1.3"
+
 
 [dev-dependencies]
 criterion = "0.5"
