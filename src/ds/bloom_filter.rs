@@ -63,8 +63,8 @@ impl BloomFilter {
 }
 
 //TODO
+// add python build
 // change to bit array
-// make returns from functions to relevant monads
 // add tests
 // change ceil to floor
 // rewrite as canonical rust
