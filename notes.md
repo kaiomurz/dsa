@@ -5,3 +5,12 @@ https://gemini.google.com/app/de6e21973138b4be
 https://grok.com/c/2a1ebfc8-0a7e-4a2e-8e2d-76b98dec9c2f
 
 
+[tool.uv.sources]
+pyrads = { path = "dist/pyrads-0.1.0-cp3-cp313-manylinux_2_34_x86_64.whl" }
+
+
+
+
+
+[tool.maturin]
+features = ["pyo3/extension-module"]

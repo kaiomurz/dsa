@@ -1,6 +1,5 @@
 use crate::ds::bloom_filter::BloomFilter;
 use pyo3::prelude::*;
-use serde::Serialize;
 
 #[pyclass(name = "BloomFilter")]
 pub struct PyBloomFilter {
