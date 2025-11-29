@@ -32,6 +32,7 @@ impl BloomFilter {
         }
     }
 
+    ///Accepts bytes and adds value to BloomFilter
     pub fn put<S: Serialize>(&mut self, s: &S) {
         let index_vals = self.get_index_vals(s);
         for index_val in index_vals {
@@ -39,6 +40,7 @@ impl BloomFilter {
         }
     }
 
+    ///Accepts bytes and returns bool for whether the BloomFilter might contain the data.
     pub fn might_contain<S: Serialize>(&self, s: &S) -> bool {
         let index_vals = self.get_index_vals(s);
 
@@ -62,12 +64,13 @@ impl BloomFilter {
     }
 }
 
-//TODO
-// add python build
+// TODO
 // change to bit array
 // add tests
 // change ceil to floor
 // rewrite as canonical rust
-// https://chat.deepseek.com/a/chat/s/aae35f6a-e1ff-4a1f-9056-6506d8969dc5
-// https://grok.com/c/abea93f2-41d7-40b9-96c6-128741cbcfde
-// https://gemini.google.com/app/94b863190c193c4d
+//      https://chat.deepseek.com/a/chat/s/aae35f6a-e1ff-4a1f-9056-6506d8969dc5
+//      https://grok.com/c/abea93f2-41d7-40b9-96c6-128741cbcfde
+//      https://gemini.google.com/app/94b863190c193c4d
+// Add ability to add non-strings (or add instructions in python module to convert to string before putting in bloomfilter)
+//      https://grok.com/c/80991d1c-116c-44ce-b09b-125acf307165
