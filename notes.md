@@ -8,13 +8,11 @@ Add ability to add non-strings (or add instructions in python module to convert 
 https://claude.ai/chat/5f6339af-c574-4a7b-8b82-565bc888e40d
 
 
-
-[tool.uv.sources]
-pyrads = { path = "dist/pyrads-0.1.0-cp3-cp313-manylinux_2_34_x86_64.whl" }
-
-
-
-
-
-[tool.maturin]
-features = ["pyo3/extension-module"]
+TODO
+- rewrite as canonical rust
+  - https://chat.deepseek.com/a/chat/s/aae35f6a-e1ff-4a1f-9056-6506d8969dc5
+  - https://grok.com/c/abea93f2-41d7-40b9-96c6-128741cbcfde
+  - https://gemini.google.com/app/94b863190c193c4d
+  - Use result and option types from Python
+    - https://chat.qwen.ai/c/26ff7673-6a7f-4c38-af04-5dac6a1ca443
+  - 
