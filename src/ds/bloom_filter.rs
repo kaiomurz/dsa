@@ -6,20 +6,21 @@
 // [Hashing in Rust](https://doc.rust-lang.org/std/hash/index.html)
 
 use bincode::config;
+use bitvec::prelude::*;
 use serde::Serialize;
 use simplehash::murmurhash3_128;
 
 use std::f64::consts::LN_2;
 pub struct BloomFilter {
-    bit_array: Vec<bool>,
+    bit_array: BitVec<u8, Lsb0>,
     array_size: usize,
     hash_count: usize,
 }
 
 impl BloomFilter {
     pub fn new(capacity: usize, fp_prob: f64) -> Self {
-        let array_size = (-(capacity as f64) * fp_prob.ln() / (LN_2 * LN_2)).ceil() as usize;
-        let bit_array = vec![false; array_size];
+        let array_size: usize = (-(capacity as f64) * fp_prob.ln() / (LN_2 * LN_2)).ceil() as usize;
+        let bit_array: BitVec<u8, Lsb0> = bitvec::vec::BitVec::repeat(false, array_size);
         let hash_count = ((array_size as f64 / capacity as f64) * LN_2).ceil() as usize;
         println!(
             "creating new bloom filter with array size: {} and hash count {}",
@@ -36,7 +37,7 @@ impl BloomFilter {
     pub fn put<S: Serialize>(&mut self, s: &S) {
         let index_vals = self.get_index_vals(s);
         for index_val in index_vals {
-            self.bit_array[index_val] = true;
+            self.bit_array.set(index_val, true);
         }
     }
 
@@ -45,7 +46,7 @@ impl BloomFilter {
         let index_vals = self.get_index_vals(s);
 
         for index_val in index_vals {
-            if self.bit_array[index_val] == false {
+            if !self.bit_array[index_val] {
                 return false;
             }
         }
@@ -65,12 +66,9 @@ impl BloomFilter {
 }
 
 // TODO
-// change to bit array
 // add tests
 // change ceil to floor
 // rewrite as canonical rust
 //      https://chat.deepseek.com/a/chat/s/aae35f6a-e1ff-4a1f-9056-6506d8969dc5
 //      https://grok.com/c/abea93f2-41d7-40b9-96c6-128741cbcfde
 //      https://gemini.google.com/app/94b863190c193c4d
-// Add ability to add non-strings (or add instructions in python module to convert to string before putting in bloomfilter)
-//      https://grok.com/c/80991d1c-116c-44ce-b09b-125acf307165
