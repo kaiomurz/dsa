@@ -19,19 +19,27 @@ pub struct BloomFilter {
 }
 
 impl BloomFilter {
-    pub fn new(capacity: usize, fp_prob: f64) -> Self {
+    pub fn new(capacity: usize, fp_prob: f64) -> Result<Self, String> {
         let array_size: usize = (-(capacity as f64) * fp_prob.ln() / (LN_2 * LN_2)).ceil() as usize;
+
+        if capacity == 0 || capacity > 1_000_000 {
+            return Err("capacity should be a positive integer less than 1_000_000".to_string());
+        }
+
+        if fp_prob <= 0.0 || fp_prob >= 1.0 {
+            return Err("fp_prob should be a float greater than 0 and less than 1.".to_string());
+        }
         let bit_array: BitVec<u8, Lsb0> = bitvec::vec::BitVec::repeat(false, array_size);
         let hash_count = ((array_size as f64 / capacity as f64) * LN_2).ceil() as usize;
         println!(
             "creating new bloom filter with array size: {} and hash count {}",
             array_size, hash_count
         );
-        BloomFilter {
+        Ok(BloomFilter {
             bit_array,
             array_size,
             hash_count,
-        }
+        })
     }
 
     ///Accepts any serializable object and adds value to BloomFilter

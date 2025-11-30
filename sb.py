@@ -20,3 +20,10 @@ bob = Person('Bob', 40)
 bf.put(alice)
 print(bf.might_contain(alice))
 print(bf.might_contain(bob))
+
+try:
+    bf_bad = ds.BloomFilter(capacity=0, fp_prob=-0.1)
+except Exception as e:
+    print(e)
+
+print("done")

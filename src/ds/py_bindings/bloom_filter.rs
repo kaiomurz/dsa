@@ -13,10 +13,12 @@ pub struct PyBloomFilter {
 impl PyBloomFilter {
     #[new]
     fn new(capacity: usize, fp_prob: f64) -> PyResult<Self> {
-        Ok(PyBloomFilter {
-            inner: BloomFilter::new(capacity, fp_prob),
-        })
+        let bf = BloomFilter::new(capacity, fp_prob)
+            .map_err(|e| pyo3::exceptions::PyValueError::new_err(e.to_string()))?;
+
+        Ok(PyBloomFilter { inner: bf })
     }
+
     ///Accepts any serializable object and adds value to BloomFilter
     fn put(&mut self, py: Python<'_>, obj: &Bound<'_, PyAny>) -> PyResult<()> {
         let bytes = serialize_object(py, obj)?;
