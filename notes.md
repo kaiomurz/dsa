@@ -7,12 +7,19 @@ https://grok.com/c/2a1ebfc8-0a7e-4a2e-8e2d-76b98dec9c2f
 Add ability to add non-strings (or add instructions in python module to convert to string for use in rust objects that take serializable inputs
 https://claude.ai/chat/5f6339af-c574-4a7b-8b82-565bc888e40d
 
-
-TODO
 - rewrite as canonical rust
   - https://chat.deepseek.com/a/chat/s/aae35f6a-e1ff-4a1f-9056-6506d8969dc5
   - https://grok.com/c/abea93f2-41d7-40b9-96c6-128741cbcfde
   - https://gemini.google.com/app/94b863190c193c4d
   - Use result and option types from Python
     - https://chat.qwen.ai/c/26ff7673-6a7f-4c38-af04-5dac6a1ca443
-  - 
+
+TODO
+  - Binary search
+    - have function argument for whether vector has been sorted
+    - accept anything that implements trait Ord
+    - add tests
+    - pass python objects with \_\_le\_\_, \_\_ge\_\_, \_\_lt\_\_, \_\_lt\_\_
+      - check if an object implements the min
+  - Bloomfilter
+    - modify docstrings and include examples

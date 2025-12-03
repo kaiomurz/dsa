@@ -1,24 +1,20 @@
-// use pyrads::ds::bloom_filter::BloomFilter;
+use std::io::{self, Write};
+
+use pyrads::algos::binary_search::binary_search;
 
 fn main() {
-    // let mut bf = BloomFilter::new(10000, 0.000000001);
+    println!("enter value to search");
+    io::stdout().flush().unwrap();
+    let mut input = String::new();
+    io::stdin()
+        .read_line(&mut input)
+        .expect("failed to read input");
 
-    // let true_terms: Vec<&str> =
-    //     "creating new bloom filter with array size: 431328 and hash count 30"
-    //         .split(" ")
-    //         .collect();
-    // let false_terms: Vec<&str> = "Terminal will be reused by tasks, press any key to close it"
-    //     .split(" ")
-    //     .collect();
-
-    // let mut all_terms = true_terms.clone();
-    // all_terms.extend_from_slice(&false_terms);
-
-    // true_terms.iter().for_each(|t| bf.put(t));
-
-    // all_terms
-    //     .iter()
-    //     .for_each(|t| println!("{}: {}\n", t, bf.might_contain(t)));
-    let x: usize = -1;
-    println!("{x}")
+    let test_vec = vec![1, 2, 3, 4, 6];
+    let val: i64 = input.trim().parse().expect("enter a valid integer");
+    let search_result = binary_search(&test_vec, val);
+    match search_result {
+        Some(int) => println!("{val} is in position {int}"),
+        None => println!("array does not contain {val}"),
+    }
 }
