@@ -8,10 +8,10 @@ use simplehash::murmurhash3_128;
 
 use std::f64::consts::LN_2;
 
-// A simple [bloom filter](https://www.baeldung.com/cs/bloom-filter) implementation exposing a Guava-like API described [here](https://www.baeldung.com/guava-bloom-filter).
-// equivalent of filter.create() with number of values held in filter, and probability of false positive.
+/// A simple [bloom filter](https://www.baeldung.com/cs/bloom-filter) implementation exposing a Guava-like API described [here](https://www.baeldung.com/guava-bloom-filter).
+/// equivalent of filter.create() with number of values held in filter, and probability of false positive.
 // filter.put()
-// filter.might_contain()
+/// filter.might_contain()
 pub struct BloomFilter {
     bit_array: BitVec<u8, Lsb0>,
     array_size: usize,
