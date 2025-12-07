@@ -80,7 +80,7 @@ mod tests {
 
     #[test]
     fn test_put_might_contain_basic() {
-        let mut bf = BloomFilter::new(1000, 0.001);
+        let mut bf = BloomFilter::new(1000, 0.001).unwrap();
         let item = "hello";
 
         assert!(!bf.might_contain(&item));

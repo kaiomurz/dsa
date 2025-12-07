@@ -23,3 +23,11 @@ TODO
       - check if an object implements the min
   - Bloomfilter
     - modify docstrings and include examples
+
+Notes to be added:
+- `pub use binary_search::binary_search;` - Re-exports the binary_search function from the binary_search module at the module level, making it accessible as algos::binary_search instead of requiring algos::binary_search::binary_search. This allows a python import like 
+  ```
+  from pyrads import algos as al
+  vec = [1,2,3,4,5,6]
+  print(al.binary_search(vec, 5))
+  ```

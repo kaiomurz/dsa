@@ -8,11 +8,13 @@
 /// # Examples
 ///
 /// ```
+/// use pyrads::algos::binary_search;
 /// let slc = [1, 3, 5, 7, 9];
-/// assert_eq!(binary_search(&slc, 5), Some(2));
-/// assert_eq!(binary_search(&slc, 4), None);
+/// assert_eq!(binary_search(&slc, &5), Some(2));
+/// assert_eq!(binary_search(&slc, &4), None);
 /// ```
-pub fn binary_search<O: Ord>(slc: &[O], val: O) -> Option<usize> {
+// pub fn binary_search<O: Ord>(slc: &[O], val: &O) -> Option<usize> {
+pub fn binary_search(slc: &[i64], val: &i64) -> Option<usize> {
     if slc.len() == 0 {
         return None;
     }
