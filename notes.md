@@ -21,8 +21,18 @@ TODO
     - add tests
     - pass python objects with \_\_le\_\_, \_\_ge\_\_, \_\_lt\_\_, \_\_lt\_\_
       - check if an object implements the min
+    - modify python bindings to accept equivalent of ordered type
   - Bloomfilter
     - modify docstrings and include examples
+  - Singly linked list
+    - API
+      - new
+      - insert
+      - remove
+      - reverse
+  - Python bindings
+    - surface docstrings
+    - surface signatures
 
 Notes to be added:
 - `pub use binary_search::binary_search;` - Re-exports the binary_search function from the binary_search module at the module level, making it accessible as algos::binary_search instead of requiring algos::binary_search::binary_search. This allows a python import like 

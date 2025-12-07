@@ -8,3 +8,7 @@ print(al.binary_search(vec, 7))
 
 
 bf = ds.BloomFilter(1000, .001)
+
+bf.put("hello")
+print(bf.might_contain("hello"))
+print(bf.might_contain("goodbye"))
