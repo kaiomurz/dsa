@@ -66,8 +66,6 @@ print(bf.might_contain("goodbye"))  # False (most likely)
 - `put` / `might_contain` accept **any picklable Python object** (strings, numbers, tuples, custom classes, etc.). Objects are pickled before hashing.
 - `might_contain` can return `True` for items that were never added (a false positive); it never returns `False` for an item that was added.
 
-## Python usage
-
 A small end-to-end example lives in [`sb.py`](sb.py):
 
 ```bash
